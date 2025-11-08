@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}用户系统{% endblock %}</title>
+    <style>
+        body{
+            font-family: 宋体;
+            max-width:400px;
+            margin:100px auto;
+            padding:20px;
+            background-color: #3cafba;
+        }
+        .container{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+        }
+        input{
+            width:80%;
+            padding:14px;
+            margin:8px;
+            border-radius:4px;
+        }
+        button{
+            width:95%;
+            padding:10px;
+            background: cornflowerblue;
+            color:white;
+
+        }
+        .message{
+            padding: initial;
+            margin: initial;
+            border-radius: initial;
+        }
+        .success{
+            background: #3cafba;
+            color: #ffffff;
+            border: #ffffff;
+        }
+        .error{
+            background: #e11313;
+            color: #ffffff;
+            border: #ffffff;
+        }
+        .info{
+            background: black;
+            color: #ffffff;
+            border: #ffffff;
+        }
+        links{ text-align: initial;
+            margin-top: initial;
+            padding-top: initial;
+            border-top: aliceblue;}
+        .links a{
+            color: cornflowerblue;
+            text-decoration: none;
+        }
+
+        h2{
+            text-align:center;
+            color: #131514;
+            margin-bottom: initial;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>{% block heading %}用户系统{% endblock %}</h2>
+        {% if messages %}
+            {% for messsge in messages %}
+                <div class="message{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+        <div class="links">
+            {% block links %}{% endblock %}
+        </div>
+    </div>
+</body>
+</html>
